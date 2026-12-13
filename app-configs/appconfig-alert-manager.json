@@ -1,0 +1,33 @@
+{
+  "alarmmanager": {
+    "debugLevel": "info",
+    "alias": "Solar plant SOLAR-01",
+    "notification": {
+      "email_enabled": false,
+      "email_recipients": [
+        "operator@example.com"
+      ],
+      "mqtt_enabled": true,
+      "summary_enabled": false,
+      "summary_time_utc": "07:00"
+    },
+    "telemetry": {
+      "disk_alarm_warning_threshold": 85,
+      "disk_alarm_critical_threshold": 95
+    },
+    "services": [
+      {
+        "enabled": true,
+        "serviceName": "pv_plant_simulator",
+        "interval": 30,
+        "retries": 2
+      },
+      {
+        "enabled": true,
+        "serviceName": "connector_modbus",
+        "interval": 30,
+        "retries": 2
+      }
+    ]
+  }
+}

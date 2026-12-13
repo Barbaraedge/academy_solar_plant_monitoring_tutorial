@@ -1,0 +1,12 @@
+services:
+  pv_plant_simulator:
+    build: ./imageSource
+    restart: unless-stopped
+    networks:
+      barbaraServices:
+        aliases:
+          - pv_plant_simulator
+
+networks:
+  barbaraServices:
+    external: true

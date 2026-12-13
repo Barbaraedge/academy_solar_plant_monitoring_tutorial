@@ -1,0 +1,212 @@
+[
+  {
+    "id": "solar01tab000001",
+    "type": "tab",
+    "label": "Solar plant SOLAR-01",
+    "disabled": false,
+    "info": "Performance ratio per inverter, alarms for Alert Manager and expected production from the weather forecast.",
+    "env": []
+  },
+  {
+    "id": "solar01c0000001",
+    "type": "comment",
+    "z": "solar01tab000001",
+    "name": "Performance ratio and alarms",
+    "info": "",
+    "x": 190,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "solar01n0000001",
+    "type": "mqtt in",
+    "z": "solar01tab000001",
+    "name": "Inverters and weather station",
+    "topic": "acme/solar01/pv/field-a/+",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "solar01broker001",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 120,
+    "wires": [
+      [
+        "solar01n0000002"
+      ]
+    ]
+  },
+  {
+    "id": "solar01n0000002",
+    "type": "function",
+    "z": "solar01tab000001",
+    "name": "Performance ratio",
+    "func": "// Performance ratio (PR) of every inverter: the AC power it delivers divided by\n// the power its panels would give at the measured irradiance (peak power x\n// irradiance / 1000 W/m2). Clouds lower the power and the irradiance alike, so\n// the PR stays; a soiled or degraded inverter has a lower PR than the others.\nconst PEAK_KW = 250;          // peak DC power of each inverter\nconst MIN_IRRADIANCE = 200;   // below it the PR is not reliable (dawn, dusk, heavy cloud)\nconst MAX_DEVIATION = -0.08;  // alarm when an inverter is 0.08 below the median\nconst SMOOTHING = 0.2;        // weight of the newest reading in the moving average\nconst INVERTERS = [\"inv-01\", \"inv-02\", \"inv-03\", \"inv-04\"];\n\nconst m = msg.payload;\nif (!m || m.error || !m.data) return null;\nconst last = flow.get(\"last\") || {};\nlast[m.deviceDisplayName] = m.data;\nflow.set(\"last\", last);\nif (m.deviceDisplayName !== \"weather-station\") return null;\n\nconst g = m.data.poa_irradiance_wm2;\nconst sunny = typeof g === \"number\" && g >= MIN_IRRADIANCE;\nconst data = { poa_irradiance_wm2: g, plant_ac_kw: 0 };\nconst pr = {};\nfor (const inv of INVERTERS) {\n    const d = last[inv];\n    if (!d) continue;\n    data.plant_ac_kw += d.ac_power_kw || 0;\n    if (sunny && d.status !== 2) pr[inv] = d.ac_power_kw / (PEAK_KW * g / 1000);\n}\n// The connector reads the devices one after another, so under passing clouds each\n// reading sees a slightly different sky. A moving average of each PR removes that\n// noise, while a soiled inverter stays low reading after reading.\nconst avg = sunny ? (flow.get(\"avg\") || {}) : {};\nfor (const inv of Object.keys(pr)) {\n    avg[inv] = inv in avg ? avg[inv] + SMOOTHING * (pr[inv] - avg[inv]) : pr[inv];\n    pr[inv] = avg[inv];\n}\nfor (const inv of Object.keys(avg)) if (!(inv in pr)) delete avg[inv];\nflow.set(\"avg\", avg);\nconst values = Object.values(pr).sort((a, b) => a - b);\nconst median = values.length\n    ? (values[Math.floor((values.length - 1) / 2)] + values[Math.ceil((values.length - 1) / 2)]) / 2\n    : null;\nconst round = v => Math.round(v * 1000) / 1000;\ndata.plant_ac_kw = Math.round(data.plant_ac_kw * 10) / 10;\nif (median !== null) data.pr_median = round(median);\nif (sunny) data.pr_plant = round(data.plant_ac_kw / (PEAK_KW * INVERTERS.length * g / 1000));\n\nconst events = [];\nfor (const inv of INVERTERS) {\n    const key = inv.replace(\"-\", \"_\");\n    const d = last[inv] || {};\n    if (inv in pr) {\n        data[\"pr_\" + key] = round(pr[inv]);\n        data[\"dev_\" + key] = round(pr[inv] - median);\n        events.push({ enabled: true, name: \"Inverter underperforming\",\n            deviceDisplayName: inv, displayName: \"pr_deviation\",\n            value: data[\"dev_\" + key], operation: \"<\", threshold: MAX_DEVIATION, retries: 6 });\n    }\n    if (typeof d.status === \"number\") {\n        events.push({ enabled: true, name: \"Inverter trip\",\n            deviceDisplayName: inv, displayName: \"status\",\n            value: d.status, operation: \"==\", threshold: 2, retries: 2 });\n    }\n}\nnode.status({ fill: sunny ? \"green\" : \"grey\", shape: \"dot\",\n    text: sunny ? \"PR \" + data.pr_plant + \", median \" + data.pr_median : \"irradiance below \" + MIN_IRRADIANCE });\n\nconst perf = { payload: { deviceDisplayName: \"performance\", timestamp: new Date().toISOString(),\n    isa95: \"acme/solar01/pv/field-a/performance\", error: false, errorDescription: \"\", data: data } };\nconst alarms = events.length\n    ? { payload: events, headers: { \"Content-Type\": \"application/json\" } } : null;\nreturn [perf, alarms];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 120,
+    "wires": [
+      [
+        "solar01n0000003"
+      ],
+      [
+        "solar01n0000004"
+      ]
+    ]
+  },
+  {
+    "id": "solar01n0000003",
+    "type": "mqtt out",
+    "z": "solar01tab000001",
+    "name": "Performance",
+    "topic": "acme/solar01/pv/field-a/performance",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "solar01broker001",
+    "x": 650,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "solar01n0000004",
+    "type": "http request",
+    "z": "solar01tab000001",
+    "name": "Alert Manager",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://alarmmanager:5100/event",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 650,
+    "y": 160,
+    "wires": [
+      [
+        "solar01n0000005"
+      ]
+    ]
+  },
+  {
+    "id": "solar01n0000005",
+    "type": "debug",
+    "z": "solar01tab000001",
+    "name": "Alert Manager response",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 670,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "solar01c0000002",
+    "type": "comment",
+    "z": "solar01tab000001",
+    "name": "Expected production from the forecast",
+    "info": "",
+    "x": 210,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "solar01n0000006",
+    "type": "mqtt in",
+    "z": "solar01tab000001",
+    "name": "Weather forecast",
+    "topic": "acme/solar01/pv/field-a/weather",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "solar01broker001",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 360,
+    "wires": [
+      [
+        "solar01n0000007"
+      ]
+    ]
+  },
+  {
+    "id": "solar01n0000007",
+    "type": "function",
+    "z": "solar01tab000001",
+    "name": "Expected production",
+    "func": "// Expected production of the plant for every forecast hour: the forecast\n// shortwave radiation (W/m2) x the peak power of the plant x a typical PR.\n// Open-Meteo sends the hourly forecast when it starts and when new hours come in,\n// so the node keeps the hours ahead and sends them again with every reading of\n// the current weather (every 10 minutes): an application that connects later,\n// such as the bridge to the control center, receives the forecast too.\nconst PLANT_PEAK_KW = 1000;\nconst TYPICAL_PR = 0.85;\nconst m = msg.payload;\nif (!m || m.error || !m.data || typeof m.data.shortwave_radiation !== \"number\") return null;\nconst expected = kw => Math.round(kw / 1000 * PLANT_PEAK_KW * TYPICAL_PR);\nconst hours = flow.get(\"forecast\") || {};\nconst out = (timestamp, kw, type) => ({ payload: { deviceDisplayName: \"forecast\",\n    timestamp: timestamp, isa95: \"acme/solar01/pv/field-a/forecast\", error: false, errorDescription: \"\",\n    data: { expected_kw: kw, type: type } } });\nif (m.type === \"forecast\") {\n    hours[m.timestamp] = expected(m.data.shortwave_radiation);\n    flow.set(\"forecast\", hours);\n    return out(m.timestamp, hours[m.timestamp], \"forecast\");\n}\nconst now = Date.now();\nfor (const t of Object.keys(hours)) if (Date.parse(t) < now - 3600000) delete hours[t];\nflow.set(\"forecast\", hours);\nconst msgs = [out(m.timestamp, expected(m.data.shortwave_radiation), \"realtime\")];\nfor (const t of Object.keys(hours).sort()) msgs.push(out(t, hours[t], \"forecast\"));\nnode.status({ fill: \"green\", shape: \"dot\", text: (msgs.length - 1) + \" forecast hours\" });\nreturn [msgs];\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 360,
+    "wires": [
+      [
+        "solar01n0000008"
+      ]
+    ]
+  },
+  {
+    "id": "solar01n0000008",
+    "type": "mqtt out",
+    "z": "solar01tab000001",
+    "name": "Forecast",
+    "topic": "acme/solar01/pv/field-a/forecast",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "solar01broker001",
+    "x": 640,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "solar01broker001",
+    "type": "mqtt-broker",
+    "name": "Plant MQTT Broker",
+    "broker": "mqttbbr",
+    "port": "8883",
+    "clientid": "nodered_solar01",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "willTopic": "",
+    "sessionExpiry": ""
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "pvPlantSimulator": {
+    "scenario": "clear",
+    "timeScale": 60,
+    "startHour": 9,
+    "modbusPort": 5020,
+    "inverterPeakKw": 250.0,
+    "inverterMaxAcKw": 230.0,
+    "soilingLossPct": 15,
+    "debugLevel": "info"
+  }
+}

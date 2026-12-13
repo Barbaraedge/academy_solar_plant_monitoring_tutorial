@@ -1,0 +1,59 @@
+{
+  "ingestor_mqtt_mqtt": {
+    "system": {
+      "debugLevel": "info",
+      "persist": true,
+      "maxPersistedMessages": 100000,
+      "maxSentPersistedMessages": 1000,
+      "sleepSentPersistedMessagesMs": 50,
+      "mode": "fifo"
+    },
+    "map": [
+      {
+        "input_topic": "acme/solar01/pv/field-a/inv-01",
+        "output_topic": "acme/solar01/pv/field-a/inv-01",
+        "direction": "in2out"
+      },
+      {
+        "input_topic": "acme/solar01/pv/field-a/inv-02",
+        "output_topic": "acme/solar01/pv/field-a/inv-02",
+        "direction": "in2out"
+      },
+      {
+        "input_topic": "acme/solar01/pv/field-a/inv-03",
+        "output_topic": "acme/solar01/pv/field-a/inv-03",
+        "direction": "in2out"
+      },
+      {
+        "input_topic": "acme/solar01/pv/field-a/inv-04",
+        "output_topic": "acme/solar01/pv/field-a/inv-04",
+        "direction": "in2out"
+      },
+      {
+        "input_topic": "acme/solar01/pv/field-a/weather-station",
+        "output_topic": "acme/solar01/pv/field-a/weather-station",
+        "direction": "in2out"
+      },
+      {
+        "input_topic": "acme/solar01/pv/field-a/performance",
+        "output_topic": "acme/solar01/pv/field-a/performance",
+        "direction": "in2out"
+      },
+      {
+        "input_topic": "acme/solar01/pv/field-a/weather",
+        "output_topic": "acme/solar01/pv/field-a/weather",
+        "direction": "in2out"
+      },
+      {
+        "input_topic": "acme/solar01/pv/field-a/forecast",
+        "output_topic": "acme/solar01/pv/field-a/forecast",
+        "direction": "in2out"
+      },
+      {
+        "input_topic": "api/v1/notifications/healthcheck/#",
+        "output_topic": "acme/solar01/alarms",
+        "direction": "in2out"
+      }
+    ]
+  }
+}

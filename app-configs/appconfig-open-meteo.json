@@ -1,0 +1,29 @@
+{
+  "openmeteoConnector": {
+    "system": {
+      "debugLevel": "info",
+      "refresh": 10,
+      "persist": true,
+      "maxPersistedMessages": 100000,
+      "maxSentPersistedMessages": 100,
+      "isa95": true,
+      "enterprise": "acme",
+      "site": "solar01"
+    },
+    "locations": [
+      {
+        "name": "weather",
+        "latitude": 37.39,
+        "longitude": -5.98,
+        "forecast_days": 2,
+        "area": "pv",
+        "line": "field-a",
+        "measures": [
+          "shortwave_radiation",
+          "cloudcover",
+          "temperature_2m"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,407 @@
+{
+  "connectorModbus": {
+    "system": {
+      "debugLevel": "info",
+      "persist": true,
+      "maxPersistedMessages": 100000,
+      "maxSentPersistedMessages": 100,
+      "enableAlarms": false,
+      "resetOnFailure": false,
+      "resetOnFailureAttemps": 3,
+      "rwGapTimeMs": 100,
+      "blockRead": false,
+      "isa95": true,
+      "enterprise": "acme",
+      "site": "solar01"
+    },
+    "inputs": [
+      {
+        "connection": {
+          "type": "tcp",
+          "server": "pv_plant_simulator",
+          "port": 5020,
+          "timeoutMs": 500,
+          "refreshMs": 5000
+        },
+        "devices": [
+          {
+            "slaveId": 1,
+            "deviceDisplayName": "inv-01",
+            "area": "pv",
+            "line": "field-a",
+            "mapping": [
+              {
+                "displayName": "ac_power_kw",
+                "address": 0,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "dc_power_kw",
+                "address": 2,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "dc_voltage_v",
+                "address": 4,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "energy_kwh",
+                "address": 6,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "status",
+                "address": 8,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "temperature_c",
+                "address": 10,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              }
+            ]
+          },
+          {
+            "slaveId": 1,
+            "deviceDisplayName": "inv-02",
+            "area": "pv",
+            "line": "field-a",
+            "mapping": [
+              {
+                "displayName": "ac_power_kw",
+                "address": 20,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "dc_power_kw",
+                "address": 22,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "dc_voltage_v",
+                "address": 24,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "energy_kwh",
+                "address": 26,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "status",
+                "address": 28,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "temperature_c",
+                "address": 30,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              }
+            ]
+          },
+          {
+            "slaveId": 1,
+            "deviceDisplayName": "inv-03",
+            "area": "pv",
+            "line": "field-a",
+            "mapping": [
+              {
+                "displayName": "ac_power_kw",
+                "address": 40,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "dc_power_kw",
+                "address": 42,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "dc_voltage_v",
+                "address": 44,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "energy_kwh",
+                "address": 46,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "status",
+                "address": 48,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "temperature_c",
+                "address": 50,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              }
+            ]
+          },
+          {
+            "slaveId": 1,
+            "deviceDisplayName": "inv-04",
+            "area": "pv",
+            "line": "field-a",
+            "mapping": [
+              {
+                "displayName": "ac_power_kw",
+                "address": 60,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "dc_power_kw",
+                "address": 62,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "dc_voltage_v",
+                "address": 64,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "energy_kwh",
+                "address": 66,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "status",
+                "address": 68,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "temperature_c",
+                "address": 70,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              }
+            ]
+          },
+          {
+            "slaveId": 1,
+            "deviceDisplayName": "weather-station",
+            "area": "pv",
+            "line": "field-a",
+            "mapping": [
+              {
+                "displayName": "poa_irradiance_wm2",
+                "address": 80,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "module_temp_c",
+                "address": 82,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "ambient_temp_c",
+                "address": 84,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              },
+              {
+                "displayName": "hour_of_day",
+                "address": 86,
+                "access": "RO",
+                "bitQuantity": 32,
+                "dataType": "float",
+                "registerType": "holding",
+                "bigEndian": true,
+                "ieee754": true,
+                "correctionFactor": 1,
+                "alarmEnabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

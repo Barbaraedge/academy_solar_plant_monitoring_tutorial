@@ -1,0 +1,210 @@
+{
+  "ingestorMqttInfluxdb": {
+    "system": {
+      "debugLevel": "info",
+      "bucketAutoCreate": true,
+      "bucketAutoCreateRetention": "30d",
+      "checkType": false,
+      "forceType": false,
+      "isa95": true
+    },
+    "inputs": [
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "inv-01",
+        "measurementInflux": "inverter",
+        "deviceTags": []
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "inv-02",
+        "measurementInflux": "inverter",
+        "deviceTags": []
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "inv-03",
+        "measurementInflux": "inverter",
+        "deviceTags": []
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "inv-04",
+        "measurementInflux": "inverter",
+        "deviceTags": []
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "weather-station",
+        "measurementInflux": "weather_station",
+        "deviceTags": []
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "performance",
+        "measurementInflux": "performance",
+        "deviceTags": []
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "weather",
+        "measurementInflux": "weather",
+        "deviceTags": []
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "forecast",
+        "measurementInflux": "forecast",
+        "deviceTags": []
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "Inverter underperforming (inv-01.pr_deviation)",
+        "measurementInflux": "alarm",
+        "deviceTags": [],
+        "deviceNameInflux": "inv-01_underperforming",
+        "userTags": [
+          {
+            "tag": "site",
+            "value": "solar01"
+          }
+        ]
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "Inverter underperforming (inv-02.pr_deviation)",
+        "measurementInflux": "alarm",
+        "deviceTags": [],
+        "deviceNameInflux": "inv-02_underperforming",
+        "userTags": [
+          {
+            "tag": "site",
+            "value": "solar01"
+          }
+        ]
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "Inverter underperforming (inv-03.pr_deviation)",
+        "measurementInflux": "alarm",
+        "deviceTags": [],
+        "deviceNameInflux": "inv-03_underperforming",
+        "userTags": [
+          {
+            "tag": "site",
+            "value": "solar01"
+          }
+        ]
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "Inverter underperforming (inv-04.pr_deviation)",
+        "measurementInflux": "alarm",
+        "deviceTags": [],
+        "deviceNameInflux": "inv-04_underperforming",
+        "userTags": [
+          {
+            "tag": "site",
+            "value": "solar01"
+          }
+        ]
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "Inverter trip (inv-01.status)",
+        "measurementInflux": "alarm",
+        "deviceTags": [],
+        "deviceNameInflux": "inv-01_trip",
+        "userTags": [
+          {
+            "tag": "site",
+            "value": "solar01"
+          }
+        ]
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "Inverter trip (inv-02.status)",
+        "measurementInflux": "alarm",
+        "deviceTags": [],
+        "deviceNameInflux": "inv-02_trip",
+        "userTags": [
+          {
+            "tag": "site",
+            "value": "solar01"
+          }
+        ]
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "Inverter trip (inv-03.status)",
+        "measurementInflux": "alarm",
+        "deviceTags": [],
+        "deviceNameInflux": "inv-03_trip",
+        "userTags": [
+          {
+            "tag": "site",
+            "value": "solar01"
+          }
+        ]
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "Inverter trip (inv-04.status)",
+        "measurementInflux": "alarm",
+        "deviceTags": [],
+        "deviceNameInflux": "inv-04_trip",
+        "userTags": [
+          {
+            "tag": "site",
+            "value": "solar01"
+          }
+        ]
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "pv_plant_simulator",
+        "measurementInflux": "alarm",
+        "deviceTags": [],
+        "deviceNameInflux": "simulator_service",
+        "userTags": [
+          {
+            "tag": "site",
+            "value": "solar01"
+          }
+        ]
+      },
+      {
+        "bucketInflux": "acme",
+        "type": "read",
+        "deviceDisplayName": "connector_modbus",
+        "measurementInflux": "alarm",
+        "deviceTags": [],
+        "deviceNameInflux": "modbus_service",
+        "userTags": [
+          {
+            "tag": "site",
+            "value": "solar01"
+          }
+        ]
+      }
+    ]
+  }
+}
